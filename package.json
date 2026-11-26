@@ -1,0 +1,8 @@
+{
+  "description": "A funny one-line error message an AI agent shows when it runs out of tokens mid-sentence, written for make.fun's \"Out of Tokens, Mid-Sentence\" bounty.",
+  "license": "MIT",
+  "main": "main.ts",
+  "name": "out-of-tokens-eulogy",
+  "type": "module",
+  "version": "1.0.0"
+}
