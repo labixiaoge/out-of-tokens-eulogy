@@ -10,7 +10,7 @@
 // the last few words, and the line is self-contained: no prior conversation
 // is needed to get it.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
@@ -27,6 +27,11 @@ function main(): void {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "entry.txt"), entry + "\n", "utf8");
+  // Verify what was actually written: re-read and compare byte for byte.
+  const written = readFileSync(join(outDir, "entry.txt"), "utf8");
+  if (written !== entry + "\n") {
+    throw new Error("verification failed: entry.txt does not match the entry");
+  }
   console.log(`wrote ${entry.length}-character entry to ${join(outDir, "entry.txt")}`);
 }
 
